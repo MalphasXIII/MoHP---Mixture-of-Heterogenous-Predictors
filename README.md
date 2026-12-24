@@ -27,7 +27,9 @@ On a Mac mini running quantized Qwen4-35B-A3B, the eight-slot hybrid delivered *
 
 ## Decoding throughput within PLOUF
 
-Each pair uses the same engine. The timings include the cost of generating and combining predictions. The pooled comparison changes both the predictor and the tree policy. The matched PLOUF 0.5.4 comparison changes only whether MTP is enabled.
+**Engine attribution.** We ran all paired throughput tests in PLOUF, an independent fork of IncoAI’s [Splash 1.9.1](https://github.com/incoai/splash). Both configurations in each pair used the same engine build.
+
+The timings include the cost of generating and combining predictions. The pooled comparison changes both the predictor and the tree policy. The matched PLOUF 0.5.4 comparison changes only whether MTP is enabled.
 
 | Comparison | Paired runs | Decode throughput change | 95% interval |
 |---|---:|---:|---:|

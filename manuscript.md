@@ -66,6 +66,8 @@ The equality holds pointwise. It also covers tokens outside the draft shortlist,
 
 ## 5   Platform and controls
 
+We ran all paired throughput tests in PLOUF, an independent fork of IncoAI’s [Splash 1.9.1](https://github.com/incoai/splash). Both configurations in each pair used the same engine build.
+
 The experiment log identifies a Mac mini with an Apple M6 GPU (12 cores), 32 GB unified memory and macOS 27.2.1. PLOUF used C++ and Metal, a 24 GB memory limit and Qwen4-35B-A3B with oQ3h quantization. The existing MTP layer contained 76 tensors totaling about 469 MiB. No model weights were trained. The December 23 experiments used a development snapshot, with local edits beyond commit 9963e669. The later release is not a byte-identical provenance record.
 
 The original eq1–eq5 suite used 16 prompts, 350 generated tokens per response, temperature 1, top-p 0.95 and top-k 20. Reasoning was enabled in half the cases. A fresh server ran an unscored warm-up before each pass. Configurations shared prompts and seeds within a repetition. The order was randomized. The outcome is decode throughput, excluding time to first token.
