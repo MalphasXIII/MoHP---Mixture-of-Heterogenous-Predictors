@@ -2,9 +2,12 @@
 
 **First-Token Fusion of DFlash2 and Native MTP for Speculative Decoding** · G.Biesse · Technical preprint · 24 December 2026
 
+> **PLOUF — Parallel Lookahead Optimization Using Fusion**  
+> *Making a bigger splash with fewer computations.*
+
 [Read the paper (PDF)](Plouf-DFlash2-MTP.pdf) · [Full text](manuscript.md) · [LaTeX](Plouf-DFlash2-MTP.tex) · [Timing data](timings.csv) · [Python analysis](reproduce.py) · [Citation](CITATION.cff)
 
-We developed Plouf to maximize decoding throughput with the models as supplied, keeping all weights fixed. This paper studies an **algorithmic optimization** of speculative decoding. Can we get more tokens through verification per second by combining predictions that the existing models can already make?
+We developed PLOUF to maximize decoding throughput with the models as supplied, keeping all weights fixed. This paper studies an **algorithmic optimization** of speculative decoding. Can we get more tokens through verification per second by combining predictions that the existing models can already make?
 
 Mixture of Heterogeneous Predictors (MoHP) combines DFlash2 and native multi-token prediction (MTP) scores before sampling the first speculative token of each cycle. DFlash2 proposes the remaining tokens. Qwen verifies the proposals. No additional training or learned reranker is required.
 
@@ -14,17 +17,17 @@ On a Mac mini running quantized Qwen4-35B-A3B, the eight-slot hybrid delivered *
 
 ## How first-token fusion works
 
-![DMTP uses MTP to choose the first token before DFlash continues. Plouf pools native MTP and DFlash2 scores for the same position before sampling.](figures/1.png)
+![DMTP uses MTP to choose the first token before DFlash continues. PLOUF pools native MTP and DFlash2 scores for the same position before sampling.](figures/1.png)
 
 1. **Share the vocabulary projection.** The engine batches seven DFlash2 vectors and one native MTP vector in one pass.
 2. **Combine the candidate lists.** Up to two MTP-only candidates enter a shortlist of 16. A weighted sum of log probabilities rewards agreement between the predictors.
 3. **Verify the proposal.** The rejection sampler uses the distribution that generated the draw, including shortlist changes and sharpening. Section 3 of the PDF gives the probability identity and its assumptions.
 
-[DMTP](https://arxiv.org/abs/2611.37561) conditions subsequent drafting on a token chosen by MTP. [MetaSD](https://arxiv.org/abs/2604.05417) selects a drafter using alignment feedback. This study evaluates same-position fusion in Plouf. It includes no head-to-head performance test against those systems.
+[DMTP](https://arxiv.org/abs/2611.37561) conditions subsequent drafting on a token chosen by MTP. [MetaSD](https://arxiv.org/abs/2604.05417) selects a drafter using alignment feedback. This study evaluates same-position fusion in PLOUF. It includes no head-to-head performance test against those systems.
 
-## Decoding throughput within Plouf
+## Decoding throughput within PLOUF
 
-Each pair uses the same engine. The timings include the cost of generating and combining predictions. The pooled comparison changes both the predictor and the tree policy. The matched Plouf 0.5.4 comparison changes only whether MTP is enabled.
+Each pair uses the same engine. The timings include the cost of generating and combining predictions. The pooled comparison changes both the predictor and the tree policy. The matched PLOUF 0.5.4 comparison changes only whether MTP is enabled.
 
 | Comparison | Paired runs | Decode throughput change | 95% interval |
 |---|---:|---:|---:|
@@ -32,8 +35,8 @@ Each pair uses the same engine. The timings include the cost of generating and c
 | Hybrid vs. unsharpened DFlash2 at fixed width | 64 | +2.46% | +0.87% to +3.99% |
 | Hybrid vs. dynamic DFlash2, confirmation seeds | 80 | +5.16% | +2.95% to +7.32% |
 | Hybrid vs. dynamic DFlash2, pooled | 160 | +3.80% | +1.90% to +5.60% |
-| Plouf 0.5.4, MTP on vs. off at matched settings | 48 | +5.93% | +2.92% to +9.48% |
-| Plouf 0.5.4, hybrid vs. native DFlash2 policy | 48 | +4.29% | +2.94% to +5.57% |
+| PLOUF 0.5.4, MTP on vs. off at matched settings | 48 | +5.93% | +2.92% to +9.48% |
+| PLOUF 0.5.4, hybrid vs. native DFlash2 policy | 48 | +4.29% | +2.94% to +5.57% |
 
 The pooled result includes the 80 confirmation pairs. The hybrid retained 5.47% more tokens per cycle while each cycle took 1.61% longer. The benchmark measures decoding after warm-up on one machine, one model and 16 prompts. It excludes time to first token. New seeds reuse the same prompts.
 
@@ -68,7 +71,7 @@ G.Biesse (2026). *Mixture of Heterogeneous Predictors (MoHP): First-Token Fusion
 | Python analysis script (`reproduce.py`) | [MIT](LICENSE-MIT.txt) | Keep the copyright and permission notices with copies or substantial portions of the code. |
 | Paper, LaTeX source, figures, documentation and timing datasets | [CC BY 4.0](LICENSE-CC-BY-4.0.txt) | Credit G.Biesse, link to the source and license, retain notices and indicate changes when sharing. |
 
-Both licenses permit commercial use. The [file-by-file scope](LICENSE) covers the materials distributed here. Plouf engine code and model weights are outside this release.
+Both licenses permit commercial use. The [file-by-file scope](LICENSE) covers the materials distributed here. PLOUF engine code and model weights are outside this release.
 
 Suggested attribution for the paper and data:
 

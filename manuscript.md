@@ -2,15 +2,15 @@
 
 First-Token Fusion of DFlash2 and Native MTP for Speculative Decoding
 
-**G.Biesse**     /     Plouf research project     /     Technical preprint     /     24 December 2026
+**G.Biesse**     /     PLOUF research project     /     Technical preprint     /     24 December 2026
 
 ## Abstract
 
-We developed Plouf to maximize decoding throughput with the models as supplied, keeping all weights fixed. We study an algorithmic optimization of speculative decoding called Mixture of Heterogeneous Predictors (MoHP). At the first position after each anchor, we pool scores from the DFlash2 block drafter and Qwen’s native multi-token prediction (MTP) layer before sampling. DFlash2 alone proposes later tokens.
+We developed PLOUF (Parallel Lookahead Optimization Using Fusion) to maximize decoding throughput with the models as supplied, keeping all weights fixed. We study an algorithmic optimization of speculative decoding called Mixture of Heterogeneous Predictors (MoHP). At the first position after each anchor, we pool scores from the DFlash2 block drafter and Qwen’s native multi-token prediction (MTP) layer before sampling. DFlash2 alone proposes later tokens.
 
-Each pair uses the same Plouf engine on Apple Silicon with quantized Qwen4-35B-A3B. The eight-slot hybrid increased decoding throughput by 3.80% over dynamic DFlash2 (160 pairs, 95% interval 1.90% to 5.60%). An early fixed-width ablation was inconclusive. In Plouf 0.5.4, switching on MTP alone increased throughput by 5.93% (48 pairs, 95% interval 2.92% to 9.48%). This exploratory result awaits confirmation beyond the 16 development prompts.
+Each pair uses the same PLOUF engine on Apple Silicon with quantized Qwen4-35B-A3B. The eight-slot hybrid increased decoding throughput by 3.80% over dynamic DFlash2 (160 pairs, 95% interval 1.90% to 5.60%). An early fixed-width ablation was inconclusive. In PLOUF 0.5.4, switching on MTP alone increased throughput by 5.93% (48 pairs, 95% interval 2.92% to 9.48%). This exploratory result awaits confirmation beyond the 16 development prompts.
 
-> **Contribution.** To the best of our knowledge, Plouf is the first reported system worldwide to fuse DFlash2 and native MTP scores for the same first token using a bounded log-linear pool and a shared, batched vocabulary projection without retraining either predictor.
+> **Contribution.** To the best of our knowledge, PLOUF is the first reported system worldwide to fuse DFlash2 and native MTP scores for the same first token using a bounded log-linear pool and a shared, batched vocabulary projection without retraining either predictor.
 
 ## 1   Research question
 
@@ -46,7 +46,7 @@ The proposal is the softmax of s over the merged list. Equal exponents reward ag
 
 ## Related work and contribution
 
-![One anchor, two predictions. DMTP passes a chosen token to DFlash. Plouf combines two scores before drawing that token.](figures/1.png)
+![One anchor, two predictions. DMTP passes a chosen token to DFlash. PLOUF combines two scores before drawing that token.](figures/1.png)
 
 DMTP [4] delegates the first token to MTP. MetaSD [5] selects a drafter using alignment feedback. Arbora [7] ranks paths and learns to rerank draft candidates. Sun et al. [8] route positions between decoders. MoHP pools both predictors’ scores before sampling the first speculative token of each cycle.
 
@@ -66,7 +66,7 @@ The equality holds pointwise. It also covers tokens outside the draft shortlist,
 
 ## 5   Platform and controls
 
-The experiment log identifies a Mac mini with an Apple M6 GPU (12 cores), 32 GB unified memory and macOS 27.2.1. Plouf used C++ and Metal, a 24 GB memory limit and Qwen4-35B-A3B with oQ3h quantization. The existing MTP layer contained 76 tensors totaling about 469 MiB. No model weights were trained. The December 23 experiments used a development snapshot, with local edits beyond commit 9963e669. The later release is not a byte-identical provenance record.
+The experiment log identifies a Mac mini with an Apple M6 GPU (12 cores), 32 GB unified memory and macOS 27.2.1. PLOUF used C++ and Metal, a 24 GB memory limit and Qwen4-35B-A3B with oQ3h quantization. The existing MTP layer contained 76 tensors totaling about 469 MiB. No model weights were trained. The December 23 experiments used a development snapshot, with local edits beyond commit 9963e669. The later release is not a byte-identical provenance record.
 
 The original eq1–eq5 suite used 16 prompts, 350 generated tokens per response, temperature 1, top-p 0.95 and top-k 20. Reasoning was enabled in half the cases. A fresh server ran an unscored warm-up before each pass. Configurations shared prompts and seeds within a repetition. The order was randomized. The outcome is decode throughput, excluding time to first token.
 
@@ -110,13 +110,13 @@ The pooled comparison covers ten seeds on the same 16 prompts. Fourteen prompt m
 
 # Development study and comparison scope
 
-## Matched settings in Plouf 0.5.4
+## Matched settings in PLOUF 0.5.4
 
 The first ablation (eq1) could not resolve the effect of MTP. On 24 December we repeated the question in the released 0.5.4 configuration, which includes two-stage vocabulary screening and a 10% branch threshold. We interleaved three configurations on 16 development prompts across French, English, code and reasoning, with three seeds and 250 generated tokens per response. Each comparison comprises 48 pairs. Both comparisons reuse the same hybrid runs.
 
 The matched control disables MTP but retains eight slots, the 0.10 threshold and the 1.75 sharpening exponent. The native control lets DFlash2 choose its tree dynamically. The former isolates the net effect of enabling MTP, including its computational cost and any resulting changes in tree shape. The latter measures the complete configuration against the native policy.
 
-**Table 2.** MoHP and two DFlash2 controls within Plouf 0.5.4. Rates in tokens/s.
+**Table 2.** MoHP and two DFlash2 controls within PLOUF 0.5.4. Rates in tokens/s.
 
 |Control|Control rate|Hybrid rate|Paired gain|95% interval|
 |---|---:|---:|---:|---:|
@@ -131,9 +131,9 @@ Two 16-pair DFlash2 self-comparisons gave −1.17% and −1.45%, exceeding the p
 
 ## Comparison with DMTP and Arbora
 
-Shen et al. [4] compare DMTP with DFlash2 on targets including Qwen3.6-35B-A3B. DMTP conditions the continuation on a token selected by MTP and its hidden state. Plouf combines scores before that token is drawn. The similar model size makes DMTP a relevant baseline, but the reported checkpoint differs from our quantized Qwen4 target. We did not run a matched DMTP implementation. The relative performance of the two approaches remains unknown.
+Shen et al. [4] compare DMTP with DFlash2 on targets including Qwen3.6-35B-A3B. DMTP conditions the continuation on a token selected by MTP and its hidden state. PLOUF combines scores before that token is drawn. The similar model size makes DMTP a relevant baseline, but the reported checkpoint differs from our quantized Qwen4 target. We did not run a matched DMTP implementation. The relative performance of the two approaches remains unknown.
 
-Wang et al. [7] report a 21.6% average throughput gain over DFlash2 for Arbora. Their method scores entire paths, verifies a tree and trains small expert networks on a frozen drafter. Plouf uses a native MTP layer without training additional networks. A direct test would hold target weights, quantization, hardware, serving load, prompts and sampling fixed and report both decoding throughput and accepted length. Published gains across different workloads cannot rank these methods.
+Wang et al. [7] report a 21.6% average throughput gain over DFlash2 for Arbora. Their method scores entire paths, verifies a tree and trains small expert networks on a frozen drafter. PLOUF uses a native MTP layer without training additional networks. A direct test would hold target weights, quantization, hardware, serving load, prompts and sampling fixed and report both decoding throughput and accepted length. Published gains across different workloads cannot rank these methods.
 
 # Validity, scope and implications
 
@@ -151,7 +151,7 @@ The pooled comparison in Table 1 changes both the predictor and the tree policy.
 
 ## 11   Conclusion
 
-MoHP improves proposals by combining existing predictions at fixed weights. In Plouf 0.5.4, enabling MTP increased throughput on familiar prompts under matched settings. We plan to test 48 unseen prompts against matched and native DFlash2 controls. Comparisons with DMTP and Arbora require matched conditions.
+MoHP improves proposals by combining existing predictions at fixed weights. In PLOUF 0.5.4, enabling MTP increased throughput on familiar prompts under matched settings. We plan to test 48 unseen prompts against matched and native DFlash2 controls. Comparisons with DMTP and Arbora require matched conditions.
 
 A companion paper will examine the computational cost of decoding cycles in Splash, with a focus on expert prediction and dynamic branch pruning.
 
@@ -173,5 +173,5 @@ A companion paper will examine the computational cost of decoding cycles in Spla
 
 [8] B. Sun et al. MoP: Mixture of Predictors. 2026. https://arxiv.org/abs/2611.39820
 
-Internal sources   Plouf MTP log, mtp-banc.jsonl (eq1–eq5), overnight report and S10–Splash evaluation, 23–24 December 2026. Private traces. The accompanying script reproduces Tables 1 and 2 from the two timing extracts.
+Internal sources   PLOUF MTP log, mtp-banc.jsonl (eq1–eq5), overnight report and S10–Splash evaluation, 23–24 December 2026. Private traces. The accompanying script reproduces Tables 1 and 2 from the two timing extracts.
 
