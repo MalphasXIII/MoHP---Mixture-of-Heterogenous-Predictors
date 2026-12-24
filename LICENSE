@@ -1,21 +1,28 @@
-MIT License
+MoHP licensing terms by file
 
-Copyright (c) 2026 MalphasXIII
+The license depends on the material. The two licenses apply to separate
+parts of this repository.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+MIT License (see LICENSE-MIT.txt)
+  reproduce.py and any other original Python analysis scripts.
+  Retain the copyright and permission notices in all copies or substantial
+  portions of the software.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Creative Commons Attribution 4.0 International (see LICENSE-CC-BY-4.0.txt)
+  The paper by G.Biesse (PDF, LaTeX and manuscript.md), original figures
+  in figures/, README.md, CITATION.cff, timings.csv and development.csv,
+  to the extent these materials are protected by applicable rights.
+  https://creativecommons.org/licenses/by/4.0/
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+  You may share and adapt these materials, including commercially. When
+  sharing, credit G.Biesse, identify the source, link to the license,
+  indicate changes and retain supplied notices as required by CC BY 4.0.
+
+Suggested attribution
+  G.Biesse (2026), Mixture of Heterogeneous Predictors (MoHP).
+  https://github.com/MalphasXIII/MoHP---Mixture-of-Heterogenous-Predictors
+  CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+
+These grants cover only rights held by the contributors in the materials
+distributed here. They do not license the Plouf inference engine, external
+model weights, third-party software or cited publications.

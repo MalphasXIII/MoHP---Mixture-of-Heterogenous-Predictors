@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying technical preprint when using these data or this analysis."
+title: "Mixture of Heterogeneous Predictors (MoHP): First-Token Fusion of DFlash2 and Native MTP for Speculative Decoding"
+authors:
+  - family-names: Biesse
+    given-names: G.
+keywords:
+  - MoHP
+  - speculative decoding
+  - DFlash2
+  - multi-token prediction
+  - Apple Silicon
+  - LLM inference
+preferred-citation:
+  type: unpublished
+  title: "Mixture of Heterogeneous Predictors (MoHP): First-Token Fusion of DFlash2 and Native MTP for Speculative Decoding"
+  authors:
+    - family-names: Biesse
+      given-names: G.
+  year: 2026
+  notes: "Technical preprint, 24 December 2026"
